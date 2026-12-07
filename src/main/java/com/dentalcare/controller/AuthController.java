@@ -21,8 +21,10 @@ public class AuthController {
 
     @PostMapping("/login")
     public User login(@RequestBody Map<String, String> credentials) {
-        String username = credentials.getOrDefault("username", "").trim();
-        String pwd = credentials.getOrDefault("pwd", "").trim();
+        String rawUser = credentials.get("username");
+        String rawPwd = credentials.get("pwd");
+        String username = rawUser != null ? rawUser.trim() : "";
+        String pwd = rawPwd != null ? rawPwd.trim() : "";
 
         if (username.isEmpty() || pwd.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Veuillez remplir tous les champs");
